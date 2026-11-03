@@ -20,7 +20,11 @@ export function paginateItems<T>(items: T[], page: number, pageSize = LISTING_PA
   };
 }
 
-export function listingHref(basePath: string, page: number): string {
-  if (page <= 1) return basePath;
-  return `${basePath}?page=${page}`;
+export function listingHref(basePath: string, page: number, query?: string): string {
+  const params = new URLSearchParams();
+  if (page > 1) params.set("page", String(page));
+  const trimmed = query?.trim();
+  if (trimmed) params.set("q", trimmed);
+  const qs = params.toString();
+  return qs ? `${basePath}?${qs}` : basePath;
 }
