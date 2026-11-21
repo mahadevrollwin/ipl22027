@@ -72,7 +72,9 @@ export function HeroVideos({ videos }: { videos: Video[] }) {
                 {...(playable ? {} : { target: "_blank", rel: "noopener noreferrer" })}
                 className="grid grid-cols-[1fr_110px] items-center gap-3 text-white"
               >
-                <span className="text-[15px] leading-snug font-semibold">{v.title}</span>
+                <span className="border-b border-white/20 pb-2.5 text-[15px] leading-snug font-semibold">
+                  {v.title}
+                </span>
                 <span className="relative h-[68px] overflow-hidden rounded-xl bg-[#0c1f5c]">
                   {playable ? (
                     <VideoThumb
