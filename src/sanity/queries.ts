@@ -110,7 +110,8 @@ export const videoBySlugQuery = `*[_type == "video" && (slug.current == $slug ||
   featured,
   "thumbUrl": thumbnail.asset->url,
   "videoUrl": coalesce(videoFile.asset->url, file.asset->url),
-  "videoMimeType": coalesce(videoFile.asset->mimeType, file.asset->mimeType)
+  "videoMimeType": coalesce(videoFile.asset->mimeType, file.asset->mimeType),
+  body
 }`;
 
 export const teamsQuery = `*[_type == "team" && defined(slug.current)] | order(record2026.pos asc){

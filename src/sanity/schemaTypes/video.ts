@@ -54,6 +54,13 @@ export const video = defineType({
       description: "Optional. If empty, the site picks a preview frame from the video.",
       options: { hotspot: true },
     }),
+    defineField({
+      name: "body",
+      title: "Additional content",
+      type: "blockContent",
+      description:
+        "Optional copy shown on the video page below the player and above the All videos link — synopsis, context, or related notes.",
+    }),
     defineField({ name: "featured", title: "Featured in home hero", type: "boolean", initialValue: false }),
     defineField({ name: "order", title: "Order", type: "number", initialValue: 0 }),
   ],

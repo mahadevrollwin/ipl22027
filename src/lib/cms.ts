@@ -311,6 +311,7 @@ function mapVideo(doc: Video): Video {
     videoMimeType: doc.videoMimeType || null,
     featured: Boolean(doc.featured),
     thumbUrl: doc.thumbUrl || undefined,
+    body: Array.isArray(doc.body) && doc.body.length ? doc.body : undefined,
   };
 }
 

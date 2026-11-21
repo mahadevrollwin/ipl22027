@@ -689,6 +689,8 @@ export type Video = {
   videoMimeType?: string | null;
   featured?: boolean;
   thumbUrl?: string;
+  /** Portable Text body from Sanity — shown below the player on the detail page. */
+  body?: unknown[];
 };
 
 export const VIDEOS: Video[] = [

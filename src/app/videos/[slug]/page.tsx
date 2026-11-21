@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PortableBody } from "@/components/PortableBody";
 import { VideoCard } from "@/components/VideoCard";
 import { VideoPlayer } from "@/components/VideoPlayer";
 import { Kicker } from "@/components/ui";
@@ -69,6 +70,11 @@ export default async function VideoDetailPage({
               Watch video →
             </a>
           </p>
+          {video.body?.length ? (
+            <div className="mt-6">
+              <PortableBody value={video.body} />
+            </div>
+          ) : null}
           <p className="mt-7">
             <Link href="/videos" className="text-sm font-bold text-teal">
               ← All videos
@@ -98,6 +104,11 @@ export default async function VideoDetailPage({
           className="aspect-video h-auto w-full bg-black object-contain"
         />
       </div>
+      {video.body?.length ? (
+        <div className="mt-6">
+          <PortableBody value={video.body} />
+        </div>
+      ) : null}
       <p className="mt-7">
         <Link href="/videos" className="text-sm font-bold text-teal">
           ← All videos
