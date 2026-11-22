@@ -641,11 +641,6 @@
         "image": "/teams/players/mi/quinton-de-kock.avif"
       },
       {
-        "name": "Hardik Pandya",
-        "role": "All-Rounder | Captain",
-        "image": "/teams/players/mi/hardik-pandya.avif"
-      },
-      {
         "name": "Mitchell Santner",
         "role": "All-Rounder",
         "image": "/teams/players/mi/mitchell-santner.avif"
@@ -669,6 +664,11 @@
         "name": "Jasprit Bumrah",
         "role": "Bowler",
         "image": "/teams/players/mi/jasprit-bumrah.avif"
+      },
+      {
+        "name": "Arshdeep Singh",
+        "role": "Bowler",
+        "image": "/teams/players/mi/arshdeep-singh.png"
       },
       {
         "name": "Trent Boult",
@@ -741,6 +741,11 @@
         "image": "/teams/players/pbks/shashank-singh.avif"
       },
       {
+        "name": "Hardik Pandya",
+        "role": "All-Rounder",
+        "image": "/teams/players/pbks/hardik-pandya.png"
+      },
+      {
         "name": "Marcus Stoinis",
         "role": "All-Rounder",
         "image": "/teams/players/pbks/marcus-stoinis.avif"
@@ -779,11 +784,6 @@
         "name": "Suryansh Shedge",
         "role": "All-Rounder",
         "image": "/teams/players/pbks/suryansh-shedge.avif"
-      },
-      {
-        "name": "Ashrdeep Singh",
-        "role": "Bowler",
-        "image": "/teams/players/pbks/ashrdeep-singh.avif"
       },
       {
         "name": "Yuzvendra Chahal",

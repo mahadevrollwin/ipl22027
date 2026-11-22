@@ -113,7 +113,7 @@ export const TEAMS: Team[] = [
     titles: 0,
     last: "5th, Fair Play Award",
     record2026: { p: 14, w: 7, l: 6, nr: 1, nrr: "+0.309", pts: 15, pos: 5, form: "W L L L L" },
-    watch: ["Shreyas Iyer", "Prabhsimran Singh", "Arshdeep Singh"],
+    watch: ["Shreyas Iyer", "Prabhsimran Singh", "Hardik Pandya"],
     blurb:
       "A win away from the four, and winners of the Fair Play Award. The mini-auction is a chance to turn a near-miss into a genuine title tilt.",
   },
@@ -173,7 +173,7 @@ export const TEAMS: Team[] = [
     titles: 5,
     last: "9th, 2026",
     record2026: { p: 14, w: 4, l: 10, nr: 0, nrr: "-0.584", pts: 8, pos: 9, form: "L L W L W" },
-    watch: ["Hardik Pandya", "Rohit Sharma", "Suryakumar Yadav", "Jasprit Bumrah"],
+    watch: ["Arshdeep Singh", "Rohit Sharma", "Suryakumar Yadav", "Jasprit Bumrah"],
     blurb:
       "Five titles, a tough 2026. Mumbai will be among the most watched tables at the mini-auction as they look to reset a side that won only four league games.",
   },
