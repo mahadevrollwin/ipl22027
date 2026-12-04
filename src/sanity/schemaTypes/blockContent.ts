@@ -1,4 +1,5 @@
-import { defineArrayMember, defineType } from "sanity";
+import { defineArrayMember, defineField, defineType } from "sanity";
+import { HtmlCodeInput } from "@/sanity/components/HtmlCodeInput";
 
 export const blockContent = defineType({
   name: "blockContent",
@@ -69,6 +70,32 @@ export const blockContent = defineType({
         select: { title: "caption", subtitle: "url" },
         prepare({ title, subtitle }) {
           return { title: title || "Video link", subtitle };
+        },
+      },
+    }),
+    defineArrayMember({
+      name: "htmlEmbed",
+      title: "Raw HTML / Code",
+      type: "object",
+      fields: [
+        defineField({
+          name: "html",
+          title: "HTML / embed code",
+          type: "text",
+          description:
+            "Paste raw HTML or embed code (iframes, widgets, custom markup). Rendered as-is on the page.",
+          validation: (Rule) => Rule.required(),
+          components: { input: HtmlCodeInput },
+        }),
+      ],
+      preview: {
+        select: { html: "html" },
+        prepare({ html }) {
+          const snippet = typeof html === "string" ? html.replace(/\s+/g, " ").trim() : "";
+          return {
+            title: "Raw HTML / Code",
+            subtitle: snippet ? snippet.slice(0, 80) : "Empty — paste HTML or embed markup",
+          };
         },
       },
     }),

@@ -31,6 +31,16 @@ const components: PortableTextComponents = {
         </p>
       );
     },
+    htmlEmbed: ({ value }) => {
+      const html = typeof value?.html === "string" ? value.html.trim() : "";
+      if (!html) return null;
+      return (
+        <div
+          className="my-6 overflow-x-auto [&_iframe]:aspect-video [&_iframe]:w-full [&_iframe]:max-w-full [&_iframe]:rounded-2xl [&_img]:h-auto [&_img]:max-w-full [&_img]:rounded-2xl"
+          dangerouslySetInnerHTML={{ __html: html }}
+        />
+      );
+    },
   },
   block: {
     h2: ({ children }) => <h2 className="mt-8 text-2xl font-extrabold text-navy">{children}</h2>,
