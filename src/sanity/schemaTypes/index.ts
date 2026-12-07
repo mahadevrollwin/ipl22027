@@ -5,6 +5,7 @@ import { faq } from "./faq";
 import { match } from "./match";
 import { page } from "./page";
 import { siteSettings } from "./siteSettings";
+import { squadPlayer } from "./squadPlayer";
 import { stat } from "./stat";
 import { team } from "./team";
 import { video } from "./video";
@@ -12,6 +13,7 @@ import { winner } from "./winner";
 
 export const schemaTypes = [
   blockContent,
+  squadPlayer,
   siteSettings,
   page,
   article,
