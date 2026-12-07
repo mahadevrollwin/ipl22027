@@ -30,8 +30,11 @@ export function enrichTeams(teams: Team[]): Team[] {
   return teams.map(enrichTeam);
 }
 
-export function playerRoleGroup(role: string): "Batters" | "All-Rounders" | "Bowlers" | "Wicket-Keepers" {
-  const lower = role.toLowerCase();
+export function playerRoleGroup(
+  role: string,
+): "Batters" | "All-Rounders" | "Bowlers" | "Wicket-Keepers" | "Squad" {
+  const lower = (role || "").toLowerCase().trim();
+  if (!lower || lower === "player" || lower === "squad") return "Squad";
   if (lower.includes("wicket")) return "Wicket-Keepers";
   if (lower.includes("all")) return "All-Rounders";
   if (lower.includes("bowl")) return "Bowlers";
@@ -39,7 +42,7 @@ export function playerRoleGroup(role: string): "Batters" | "All-Rounders" | "Bow
 }
 
 export function groupPlayersByRole(players: TeamPlayer[]) {
-  const order = ["Batters", "Wicket-Keepers", "All-Rounders", "Bowlers"] as const;
+  const order = ["Batters", "Wicket-Keepers", "All-Rounders", "Bowlers", "Squad"] as const;
   const groups = Object.fromEntries(order.map((key) => [key, [] as TeamPlayer[]])) as Record<
     (typeof order)[number],
     TeamPlayer[]

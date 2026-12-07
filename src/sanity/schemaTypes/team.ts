@@ -1,4 +1,4 @@
-import { defineField, defineType } from "sanity";
+import { defineArrayMember, defineField, defineType } from "sanity";
 
 export const team = defineType({
   name: "team",
@@ -42,6 +42,60 @@ export const team = defineType({
       of: [{ type: "string" }],
     }),
     defineField({ name: "blurb", title: "Blurb", type: "text", rows: 4 }),
+    defineField({
+      name: "squad",
+      title: "Squad",
+      type: "array",
+      description:
+        "Editable squad shown on the team details page. Add each player’s photo and name (role is optional for grouping).",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "squadPlayer",
+          title: "Player",
+          fields: [
+            defineField({
+              name: "name",
+              title: "Player name",
+              type: "string",
+              validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+              name: "photo",
+              title: "Player photo",
+              type: "image",
+              options: { hotspot: true },
+              fields: [{ name: "alt", type: "string", title: "Alt text" }],
+            }),
+            defineField({
+              name: "role",
+              title: "Role",
+              type: "string",
+              description: "Optional — groups players on the team page (Batters, Bowlers, etc.).",
+              options: {
+                list: [
+                  { title: "Batter", value: "Batter" },
+                  { title: "Wicket Keeper", value: "Wicket Keeper" },
+                  { title: "All-Rounder", value: "All-Rounder" },
+                  { title: "Bowler", value: "Bowler" },
+                ],
+                layout: "radio",
+              },
+            }),
+          ],
+          preview: {
+            select: { title: "name", subtitle: "role", media: "photo" },
+            prepare({ title, subtitle, media }) {
+              return {
+                title: title || "Untitled player",
+                subtitle: subtitle || "No role set",
+                media,
+              };
+            },
+          },
+        }),
+      ],
+    }),
   ],
   preview: {
     select: { title: "name", subtitle: "short" },

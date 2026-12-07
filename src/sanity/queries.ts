@@ -126,7 +126,12 @@ export const teamsQuery = `*[_type == "team" && defined(slug.current)] | order(r
   last,
   record2026,
   watch,
-  blurb
+  blurb,
+  squad[]{
+    name,
+    role,
+    "image": photo.asset->url
+  }
 }`;
 
 export const teamBySlugQuery = `*[_type == "team" && slug.current == $slug][0]{
@@ -141,7 +146,12 @@ export const teamBySlugQuery = `*[_type == "team" && slug.current == $slug][0]{
   last,
   record2026,
   watch,
-  blurb
+  blurb,
+  squad[]{
+    name,
+    role,
+    "image": photo.asset->url
+  }
 }`;
 
 export const matchesQuery = `*[_type == "match"] | order(order asc, n asc){

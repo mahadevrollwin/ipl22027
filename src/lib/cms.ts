@@ -200,11 +200,31 @@ function mapArticle(doc: SanityArticle): Article {
   };
 }
 
-function mapTeam(doc: Team): Team {
+type SanityTeamDoc = Team & {
+  squad?: Array<{ name?: string | null; role?: string | null; image?: string | null } | null> | null;
+};
+
+function mapSquadPlayers(doc: SanityTeamDoc): Team["players"] {
+  if (!Array.isArray(doc.squad) || !doc.squad.length) return undefined;
+  const players = doc.squad
+    .filter((player): player is { name: string; role?: string | null; image?: string | null } =>
+      Boolean(player?.name?.trim()),
+    )
+    .map((player) => ({
+      name: player.name.trim(),
+      role: player.role?.trim() || "Player",
+      image: player.image || undefined,
+    }));
+  return players.length ? players : undefined;
+}
+
+function mapTeam(doc: SanityTeamDoc): Team {
+  const { squad: _squad, ...rest } = doc;
   return {
-    ...doc,
+    ...rest,
     titles: doc.titles ?? 0,
     watch: doc.watch ?? [],
+    players: mapSquadPlayers(doc) ?? doc.players,
     record2026: {
       p: doc.record2026?.p ?? 0,
       w: doc.record2026?.w ?? 0,
