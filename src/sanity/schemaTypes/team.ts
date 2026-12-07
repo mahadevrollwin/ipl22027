@@ -5,22 +5,23 @@ export const team = defineType({
   title: "Team",
   type: "document",
   groups: [
-    { name: "details", title: "Details", default: true },
+    { name: "overview", title: "Overview", default: true },
     { name: "squad", title: "Squad" },
+    { name: "record", title: "Record" },
   ],
   fields: [
     defineField({
       name: "name",
       title: "Name",
       type: "string",
-      group: "details",
+      group: "overview",
       validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: "slug",
       title: "Slug",
       type: "slug",
-      group: "details",
+      group: "overview",
       options: { source: "short", maxLength: 16 },
       validation: (Rule) => Rule.required(),
     }),
@@ -28,26 +29,39 @@ export const team = defineType({
       name: "short",
       title: "Short code",
       type: "string",
-      group: "details",
+      group: "overview",
       validation: (Rule) => Rule.required().max(5),
     }),
-    defineField({ name: "city", title: "City", type: "string", group: "details" }),
-    defineField({ name: "color", title: "Primary colour", type: "string", group: "details" }),
-    defineField({ name: "color2", title: "Secondary colour", type: "string", group: "details" }),
-    defineField({ name: "ground", title: "Home ground", type: "string", group: "details" }),
+    defineField({
+      name: "squad",
+      title: "Squad",
+      type: "array",
+      // Show on Overview (default) AND the Squad tab so editors always see it.
+      group: ["overview", "squad"],
+      description:
+        "Add players shown on the team details page. Each entry needs a player name; photo and role are optional.",
+      of: [defineArrayMember({ type: "squadPlayer" })],
+      options: {
+        sortable: true,
+      },
+    }),
+    defineField({ name: "city", title: "City", type: "string", group: "overview" }),
+    defineField({ name: "color", title: "Primary colour", type: "string", group: "overview" }),
+    defineField({ name: "color2", title: "Secondary colour", type: "string", group: "overview" }),
+    defineField({ name: "ground", title: "Home ground", type: "string", group: "overview" }),
     defineField({
       name: "titles",
       title: "IPL titles",
       type: "number",
-      group: "details",
+      group: "record",
       initialValue: 0,
     }),
-    defineField({ name: "last", title: "Last season note", type: "string", group: "details" }),
+    defineField({ name: "last", title: "Last season note", type: "string", group: "record" }),
     defineField({
       name: "record2026",
       title: "2026 record",
       type: "object",
-      group: "details",
+      group: "record",
       fields: [
         defineField({ name: "p", title: "Played", type: "number" }),
         defineField({ name: "w", title: "Won", type: "number" }),
@@ -63,21 +77,19 @@ export const team = defineType({
       name: "watch",
       title: "Names to watch",
       type: "array",
-      group: "details",
+      group: "overview",
       of: [{ type: "string" }],
     }),
-    defineField({ name: "blurb", title: "Blurb", type: "text", rows: 4, group: "details" }),
-    defineField({
-      name: "squad",
-      title: "Squad",
-      type: "array",
-      group: "squad",
-      description:
-        "Editable squad on the team details page. Add each player's photo and name. Role is optional for grouping.",
-      of: [defineArrayMember({ type: "squadPlayer" })],
-    }),
+    defineField({ name: "blurb", title: "Blurb", type: "text", rows: 4, group: "overview" }),
   ],
   preview: {
-    select: { title: "name", subtitle: "short" },
+    select: { title: "name", subtitle: "short", squad: "squad" },
+    prepare({ title, subtitle, squad }) {
+      const count = Array.isArray(squad) ? squad.length : 0;
+      return {
+        title: title || "Untitled team",
+        subtitle: `${subtitle || "No code"}${count ? ` · ${count} players` : " · Squad empty"}`,
+      };
+    },
   },
 });

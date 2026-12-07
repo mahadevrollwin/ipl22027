@@ -13,6 +13,7 @@ import {
   VIDEOS,
   WINNERS,
 } from "../src/lib/data";
+import teamMedia from "../src/lib/teamMedia.json";
 
 function loadEnv() {
   for (const file of [".env.local", ".env"]) {
@@ -195,6 +196,22 @@ async function main() {
   });
 
   for (const team of TEAMS) {
+    const media = (teamMedia as Record<string, { players?: Array<{ name: string; role: string }> }>)[
+      team.id
+    ];
+    const squad = (media?.players ?? []).map((player, index) => ({
+      _type: "squadPlayer" as const,
+      _key: `${team.id}-player-${index + 1}`,
+      name: player.name,
+      role: player.role.includes("Wicket")
+        ? "Wicket Keeper"
+        : player.role.includes("All")
+          ? "All-Rounder"
+          : player.role.includes("Bowl")
+            ? "Bowler"
+            : "Batter",
+    }));
+
     docs.push({
       _id: `team-${team.id}`,
       _type: "team",
@@ -210,6 +227,7 @@ async function main() {
       record2026: team.record2026,
       watch: team.watch,
       blurb: team.blurb,
+      squad,
     });
   }
 
