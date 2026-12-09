@@ -7,6 +7,7 @@ import { PlayerCard } from "@/components/PlayerCard";
 import { TeamSlider } from "@/components/TeamSlider";
 import { Kicker, Wrap } from "@/components/ui";
 import { getTeamBySlug, getTeams } from "@/lib/cms";
+import { getPlayerProfileHref } from "@/lib/playerProfiles";
 import { buildPageMetadata, getTeamSeo } from "@/lib/seo";
 import { groupPlayersByRole } from "@/lib/teamEnrich";
 
@@ -218,7 +219,12 @@ export default async function TeamPage({
                 </h3>
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5">
                   {group.players.map((player) => (
-                    <PlayerCard key={`${player.name}-${player.role}`} player={player} accent={team.color} />
+                    <PlayerCard
+                      key={`${player.name}-${player.role}`}
+                      player={player}
+                      accent={team.color}
+                      href={getPlayerProfileHref(player.name)}
+                    />
                   ))}
                 </div>
               </section>

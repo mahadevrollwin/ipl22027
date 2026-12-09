@@ -12,6 +12,16 @@ type TeamMedia = {
 
 const MEDIA = teamMedia as Record<string, TeamMedia>;
 
+function mergeSquadImages(sanityPlayers: TeamPlayer[], staticPlayers: TeamPlayer[]): TeamPlayer[] {
+  const staticByName = new Map(
+    staticPlayers.map((p) => [p.name.trim().toLowerCase(), p.image]),
+  );
+  return sanityPlayers.map((player) => ({
+    ...player,
+    image: player.image || staticByName.get(player.name.trim().toLowerCase()),
+  }));
+}
+
 export function enrichTeam(team: Team): Team {
   const media = MEDIA[team.id];
   if (!media) return team;
@@ -22,7 +32,7 @@ export function enrichTeam(team: Team): Team {
     trophyYears: team.trophyYears?.length ? team.trophyYears : media.trophyYears,
     about: team.about?.length ? team.about : media.about,
     summary: team.summary || media.summary,
-    players: team.players?.length ? team.players : media.players,
+    players: team.players?.length ? mergeSquadImages(team.players, media.players) : media.players,
   };
 }
 

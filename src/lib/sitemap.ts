@@ -1,4 +1,5 @@
 import { NEWS, TEAMS, VIDEOS } from "@/lib/data";
+import { PLAYER_PROFILES } from "@/lib/playerProfiles";
 import { getVideoSlug } from "@/lib/video";
 import { getFreshSanityClient } from "@/sanity/freshClient";
 import {
@@ -175,6 +176,11 @@ export async function buildSitemapEntries(): Promise<SitemapEntry[]> {
   for (const doc of teamBySlug.values()) {
     if (!isValidSlug(doc.slug)) continue;
     add(`/teams/${doc.slug}`, toLastmod(doc._updatedAt), "weekly", "0.8");
+  }
+
+  for (const profile of PLAYER_PROFILES) {
+    if (!isValidSlug(profile.slug)) continue;
+    add(`/players/${profile.slug}`, undefined, "monthly", "0.8");
   }
 
   return entries;
