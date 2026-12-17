@@ -36,7 +36,7 @@ const components: PortableTextComponents = {
       if (!html) return null;
       return (
         <div
-          className="my-6 overflow-x-auto [&_iframe]:aspect-video [&_iframe]:w-full [&_iframe]:max-w-full [&_iframe]:rounded-2xl [&_img]:h-auto [&_img]:max-w-full [&_img]:rounded-2xl"
+          className="article-html my-6 overflow-x-auto [&_iframe]:aspect-video [&_iframe]:w-full [&_iframe]:max-w-full [&_iframe]:rounded-2xl [&_img]:h-auto [&_img]:max-w-full [&_img]:rounded-2xl"
           dangerouslySetInnerHTML={{ __html: html }}
         />
       );
