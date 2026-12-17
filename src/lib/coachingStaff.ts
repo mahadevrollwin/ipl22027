@@ -1,9 +1,10 @@
-import type { TeamPlayer } from "@/lib/data";
+import type { Team, TeamPlayer } from "@/lib/data";
 import teamMedia from "@/lib/teamMedia.json";
 
 export type StaffMember = TeamPlayer;
 
-const COACHING_STAFF: Record<string, StaffMember[]> = {
+/** Built-in staff, used until a team's Coaching Staff list is filled in Sanity. */
+export const DEFAULT_COACHING_STAFF: Record<string, StaffMember[]> = {
   csk: [
     { name: "MS Dhoni", role: "Mentor" },
     { name: "Zaheer Khan", role: "Head Coach" },
@@ -60,7 +61,8 @@ const COACHING_STAFF: Record<string, StaffMember[]> = {
 };
 
 // Reuse a portrait already shipped with the site when a staff member also
-// appears in a squad (e.g. MS Dhoni). Everyone else falls back to initials.
+// appears in a squad (e.g. MS Dhoni) and has no Sanity photo. Everyone else
+// falls back to initials.
 const KNOWN_PORTRAITS = new Map<string, string>();
 for (const media of Object.values(teamMedia as Record<string, { players: TeamPlayer[] }>)) {
   for (const player of media.players) {
@@ -69,8 +71,9 @@ for (const media of Object.values(teamMedia as Record<string, { players: TeamPla
   }
 }
 
-export function getCoachingStaff(teamId: string): StaffMember[] {
-  return (COACHING_STAFF[teamId] ?? []).map((member) => ({
+export function getCoachingStaff(team: Pick<Team, "id" | "coachingStaff">): StaffMember[] {
+  const staff = team.coachingStaff?.length ? team.coachingStaff : (DEFAULT_COACHING_STAFF[team.id] ?? []);
+  return staff.map((member) => ({
     ...member,
     image: member.image || KNOWN_PORTRAITS.get(member.name.trim().toLowerCase()),
   }));

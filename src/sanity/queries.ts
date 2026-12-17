@@ -131,6 +131,11 @@ export const teamsQuery = `*[_type == "team" && defined(slug.current)] | order(r
     name,
     role,
     "image": photo.asset->url
+  },
+  coachingStaff[]{
+    name,
+    role,
+    "image": photo.asset->url
   }
 }`;
 
@@ -148,6 +153,11 @@ export const teamBySlugQuery = `*[_type == "team" && slug.current == $slug][0]{
   watch,
   blurb,
   squad[]{
+    name,
+    role,
+    "image": photo.asset->url
+  },
+  coachingStaff[]{
     name,
     role,
     "image": photo.asset->url

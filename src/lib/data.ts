@@ -39,6 +39,7 @@ export type Team = {
   about?: string[];
   summary?: string;
   players?: TeamPlayer[];
+  coachingStaff?: TeamPlayer[];
 };
 
 export const TEAMS: Team[] = [
