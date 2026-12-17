@@ -106,7 +106,7 @@ function ArticleBlocks({ blocks }: { blocks: ArticleBlock[] }) {
                   <thead>
                     <tr className="bg-ipl text-white">
                       {block.headers.map((header) => (
-                        <th key={header} className="px-4 py-3 font-bold sm:px-5">
+                        <th key={header} className="border-l border-white/20 px-4 py-4 font-bold first:border-l-0 sm:px-5">
                           {header}
                         </th>
                       ))}
@@ -116,7 +116,7 @@ function ArticleBlocks({ blocks }: { blocks: ArticleBlock[] }) {
                     {block.rows.map((row) => (
                       <tr key={row.join("|")} className="border-t border-line odd:bg-white even:bg-bg-3/60">
                         {row.map((cell) => (
-                          <td key={cell} className="px-4 py-3 align-top text-muted sm:px-5">
+                          <td key={cell} className="border-l border-line px-4 py-4 align-top text-muted first:border-l-0 sm:px-5">
                             {cell}
                           </td>
                         ))}

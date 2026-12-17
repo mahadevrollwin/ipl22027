@@ -106,7 +106,7 @@ body {
   margin: 0 !important;
   border-collapse: separate !important;
   border-spacing: 0 !important;
-  border: 1px solid var(--color-line) !important;
+  border: 1px solid rgb(19 46 115 / 0.2) !important;
   border-radius: 1rem;
   overflow: hidden;
   background: #ffffff;
@@ -133,9 +133,10 @@ body {
 
 .article-html th,
 .article-html td {
-  padding: 0.75rem 1rem !important;
+  padding: 1rem !important;
   border: 0 !important;
-  border-top: 1px solid var(--color-line) !important;
+  border-top: 1px solid rgb(19 46 115 / 0.16) !important;
+  border-left: 1px solid rgb(19 46 115 / 0.16) !important;
   vertical-align: top;
   font-family: inherit !important;
   text-align: left;
@@ -144,7 +145,7 @@ body {
 @media (min-width: 640px) {
   .article-html th,
   .article-html td {
-    padding: 0.75rem 1.25rem !important;
+    padding: 1rem 1.25rem !important;
   }
 }
 
@@ -179,4 +180,14 @@ body {
 
 .article-html table > :first-child > tr:first-child > * {
   border-top: 0 !important;
+}
+
+.article-html tr > :first-child {
+  border-left: 0 !important;
+}
+
+.article-html thead th,
+.article-html thead td,
+.article-html tr:first-child > th {
+  border-left-color: rgb(255 255 255 / 0.2) !important;
 }
