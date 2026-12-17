@@ -43,7 +43,7 @@ export default async function TeamPage({
   const about = team.about?.length ? team.about : [team.blurb];
   const players = team.players ?? [];
   const squadGroups = groupPlayersByRole(players);
-  const coachingStaff = getCoachingStaff(team.id);
+  const coachingStaff = getCoachingStaff(team);
 
   return (
     <div className="pb-16">

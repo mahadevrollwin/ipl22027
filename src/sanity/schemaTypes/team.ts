@@ -7,6 +7,7 @@ export const team = defineType({
   groups: [
     { name: "overview", title: "Overview", default: true },
     { name: "squad", title: "Squad" },
+    { name: "staff", title: "Coaching Staff" },
     { name: "record", title: "Record" },
   ],
   fields: [
@@ -41,6 +42,18 @@ export const team = defineType({
       description:
         "Add players shown on the team details page. Each entry needs a player name; photo and role are optional.",
       of: [defineArrayMember({ type: "squadPlayer" })],
+      options: {
+        sortable: true,
+      },
+    }),
+    defineField({
+      name: "coachingStaff",
+      title: "Coaching Staff",
+      type: "array",
+      group: ["overview", "staff"],
+      description:
+        "Mentors and coaches shown on the team details page, in this order. Each entry needs a name and role; photo is optional. While this list is empty, the site shows its built-in default staff.",
+      of: [defineArrayMember({ type: "coachingStaffMember" })],
       options: {
         sortable: true,
       },

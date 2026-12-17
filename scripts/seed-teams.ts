@@ -1,10 +1,11 @@
 /**
- * Seed / refresh Team documents (including Squad names) using the logged-in Sanity CLI user.
+ * Seed / refresh Team documents (including Squad and Coaching Staff names) using the logged-in Sanity CLI user.
  * Run: npx sanity exec scripts/seed-teams.ts --with-user-token
  */
 import { getCliClient } from "sanity/cli";
 import { TEAMS } from "../src/lib/data";
 import teamMedia from "../src/lib/teamMedia.json";
+import { DEFAULT_COACHING_STAFF } from "../src/lib/coachingStaff";
 
 type MediaPlayer = { name: string; role: string };
 type TeamMedia = { players?: MediaPlayer[] };
@@ -45,11 +46,17 @@ async function main() {
       watch: team.watch,
       blurb: team.blurb,
       squad,
+      coachingStaff: (DEFAULT_COACHING_STAFF[team.id] ?? []).map((member, index) => ({
+        _type: "coachingStaffMember" as const,
+        _key: `${team.id}-staff-${index + 1}`,
+        name: member.name,
+        role: member.role,
+      })),
     });
   }
 
   await tx.commit();
-  console.log(`Seeded ${TEAMS.length} team documents with squad player names.`);
+  console.log(`Seeded ${TEAMS.length} team documents with squad and coaching staff names.`);
 }
 
 main().catch((error) => {

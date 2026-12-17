@@ -14,6 +14,7 @@ import {
   WINNERS,
 } from "../src/lib/data";
 import teamMedia from "../src/lib/teamMedia.json";
+import { DEFAULT_COACHING_STAFF } from "../src/lib/coachingStaff";
 
 function loadEnv() {
   for (const file of [".env.local", ".env"]) {
@@ -228,6 +229,12 @@ async function main() {
       watch: team.watch,
       blurb: team.blurb,
       squad,
+      coachingStaff: (DEFAULT_COACHING_STAFF[team.id] ?? []).map((member, index) => ({
+        _type: "coachingStaffMember" as const,
+        _key: `${team.id}-staff-${index + 1}`,
+        name: member.name,
+        role: member.role,
+      })),
     });
   }
 

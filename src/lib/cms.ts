@@ -1,4 +1,4 @@
-import type { Article, Match, NewsHero, Team, Video } from "@/lib/data";
+import type { Article, Match, NewsHero, Team, TeamPlayer, Video } from "@/lib/data";
 import {
   AWARDS_2026,
   FAQS,
@@ -200,31 +200,35 @@ function mapArticle(doc: SanityArticle): Article {
   };
 }
 
-type SanityTeamDoc = Team & {
-  squad?: Array<{ name?: string | null; role?: string | null; image?: string | null } | null> | null;
+type SanityPerson = { name?: string | null; role?: string | null; image?: string | null } | null;
+
+type SanityTeamDoc = Omit<Team, "coachingStaff"> & {
+  squad?: SanityPerson[] | null;
+  coachingStaff?: SanityPerson[] | null;
 };
 
-function mapSquadPlayers(doc: SanityTeamDoc): Team["players"] {
-  if (!Array.isArray(doc.squad) || !doc.squad.length) return undefined;
-  const players = doc.squad
-    .filter((player): player is { name: string; role?: string | null; image?: string | null } =>
-      Boolean(player?.name?.trim()),
+function mapPeople(list: SanityPerson[] | null | undefined, fallbackRole: string): TeamPlayer[] | undefined {
+  if (!Array.isArray(list) || !list.length) return undefined;
+  const people = list
+    .filter((person): person is { name: string; role?: string | null; image?: string | null } =>
+      Boolean(person?.name?.trim()),
     )
-    .map((player) => ({
-      name: player.name.trim(),
-      role: player.role?.trim() || "Player",
-      image: player.image || undefined,
+    .map((person) => ({
+      name: person.name.trim(),
+      role: person.role?.trim() || fallbackRole,
+      image: person.image || undefined,
     }));
-  return players.length ? players : undefined;
+  return people.length ? people : undefined;
 }
 
 function mapTeam(doc: SanityTeamDoc): Team {
-  const { squad: _squad, ...rest } = doc;
+  const { squad: _squad, coachingStaff: _coachingStaff, ...rest } = doc;
   return {
     ...rest,
     titles: doc.titles ?? 0,
     watch: doc.watch ?? [],
-    players: mapSquadPlayers(doc) ?? doc.players,
+    players: mapPeople(doc.squad, "Player") ?? doc.players,
+    coachingStaff: mapPeople(doc.coachingStaff, "Coach"),
     record2026: {
       p: doc.record2026?.p ?? 0,
       w: doc.record2026?.w ?? 0,
