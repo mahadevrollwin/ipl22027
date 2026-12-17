@@ -7,6 +7,7 @@ import { PlayerCard } from "@/components/PlayerCard";
 import { TeamSlider } from "@/components/TeamSlider";
 import { Kicker, Wrap } from "@/components/ui";
 import { getTeamBySlug, getTeams } from "@/lib/cms";
+import { getCoachingStaff } from "@/lib/coachingStaff";
 import { getPlayerProfileHref } from "@/lib/playerProfiles";
 import { buildPageMetadata, getTeamSeo } from "@/lib/seo";
 import { groupPlayersByRole } from "@/lib/teamEnrich";
@@ -42,6 +43,7 @@ export default async function TeamPage({
   const about = team.about?.length ? team.about : [team.blurb];
   const players = team.players ?? [];
   const squadGroups = groupPlayersByRole(players);
+  const coachingStaff = getCoachingStaff(team.id);
 
   return (
     <div className="pb-16">
@@ -236,6 +238,27 @@ export default async function TeamPage({
           </div>
         )}
       </Wrap>
+
+      {coachingStaff.length ? (
+        <Wrap className="mt-10 sm:mt-12">
+          <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-xs font-bold tracking-[0.18em] text-ipl uppercase">Support staff</p>
+              <h2 className="mt-2 text-[28px] leading-none font-extrabold text-navy sm:text-[32px]">
+                Coaching Staff
+              </h2>
+            </div>
+            <p className="text-sm text-muted">
+              {coachingStaff.length} member{coachingStaff.length === 1 ? "" : "s"} guiding the {team.short} dressing room
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5">
+            {coachingStaff.map((member) => (
+              <PlayerCard key={`${member.name}-${member.role}`} player={member} accent={team.color} />
+            ))}
+          </div>
+        </Wrap>
+      ) : null}
 
       <Wrap className="mt-10">
         <Link href="/teams" className="text-sm font-bold text-ipl hover:underline">
