@@ -31,12 +31,12 @@ export function listingHref(basePath: string, page: number, query?: string): str
 
 export type PageSlot = number | "gap-start" | "gap-end";
 
-/** At most five slots: first page, last page, and the pages around the current one. */
+/** The current page plus both ends of the range, e.g. 1 2 3 … 8 9 or 1 … 5 … 8 9. */
 export function compactPages(currentPage: number, totalPages: number): PageSlot[] {
   if (totalPages <= 5) return Array.from({ length: totalPages }, (_, index) => index + 1);
-  if (currentPage <= 3) return [1, 2, 3, "gap-end", totalPages];
-  if (currentPage >= totalPages - 2) {
-    return [1, "gap-start", totalPages - 2, totalPages - 1, totalPages];
-  }
-  return [1, "gap-start", currentPage, "gap-end", totalPages];
+  const last = totalPages;
+  if (currentPage <= 3) return [1, 2, 3, "gap-end", last - 1, last];
+  if (currentPage >= last - 2) return [1, 2, "gap-start", last - 2, last - 1, last];
+  if (currentPage === last - 3) return [1, "gap-start", last - 3, last - 2, last - 1, last];
+  return [1, "gap-start", currentPage, "gap-end", last - 1, last];
 }

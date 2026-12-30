@@ -45,7 +45,7 @@ export function Pagination({
   return (
     <nav
       aria-label="Pagination"
-      className="mt-10 flex items-center justify-center gap-1 sm:gap-2"
+      className="mt-10 flex items-center justify-center gap-0.5 sm:gap-2"
     >
       <StepLink
         direction="previous"
@@ -58,7 +58,7 @@ export function Pagination({
             <span
               key={slot}
               aria-hidden="true"
-              className="inline-flex h-9 w-6 items-center justify-center text-sm font-bold text-faint"
+              className="inline-flex h-9 w-4 items-center justify-center text-sm font-bold text-faint sm:w-6"
             >
               …
             </span>
