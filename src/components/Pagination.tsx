@@ -1,5 +1,33 @@
 import Link from "next/link";
-import { listingHref } from "@/lib/pagination";
+import { compactPages, listingHref } from "@/lib/pagination";
+
+const stepClass =
+  "inline-flex size-9 items-center justify-center gap-1.5 rounded-full border border-line text-sm font-semibold sm:w-auto sm:px-4";
+
+function StepLink({ direction, href }: { direction: "previous" | "next"; href: string | null }) {
+  const label = direction === "previous" ? "Previous" : "Next";
+  const content = (
+    <>
+      {direction === "previous" && <span aria-hidden="true">←</span>}
+      <span className="sr-only sm:not-sr-only">{label}</span>
+      {direction === "next" && <span aria-hidden="true">→</span>}
+    </>
+  );
+
+  if (!href) {
+    return (
+      <span aria-disabled="true" className={`${stepClass} bg-white/60 text-faint`}>
+        {content}
+      </span>
+    );
+  }
+
+  return (
+    <Link href={href} className={`${stepClass} bg-white text-navy transition hover:border-ipl/30`}>
+      {content}
+    </Link>
+  );
+}
 
 export function Pagination({
   basePath,
@@ -14,32 +42,34 @@ export function Pagination({
 }) {
   if (totalPages <= 1) return null;
 
-  const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
-
   return (
     <nav
       aria-label="Pagination"
-      className="mt-10 flex flex-wrap items-center justify-center gap-2"
+      className="mt-10 flex items-center justify-center gap-1 sm:gap-2"
     >
-      {currentPage > 1 ? (
-        <Link
-          href={listingHref(basePath, currentPage - 1, query)}
-          className="inline-flex min-h-9 items-center rounded-full border border-line bg-white px-4 text-sm font-semibold text-navy transition hover:border-ipl/30"
-        >
-          ← Previous
-        </Link>
-      ) : (
-        <span className="inline-flex min-h-9 items-center rounded-full border border-line bg-white/60 px-4 text-sm font-semibold text-faint">
-          ← Previous
-        </span>
-      )}
+      <StepLink
+        direction="previous"
+        href={currentPage > 1 ? listingHref(basePath, currentPage - 1, query) : null}
+      />
 
-      {pages.map((page) => {
-        const active = page === currentPage;
+      {compactPages(currentPage, totalPages).map((slot) => {
+        if (typeof slot !== "number") {
+          return (
+            <span
+              key={slot}
+              aria-hidden="true"
+              className="inline-flex h-9 w-6 items-center justify-center text-sm font-bold text-faint"
+            >
+              …
+            </span>
+          );
+        }
+        const active = slot === currentPage;
         return (
           <Link
-            key={page}
-            href={listingHref(basePath, page, query)}
+            key={slot}
+            href={listingHref(basePath, slot, query)}
+            aria-label={`Page ${slot}`}
             aria-current={active ? "page" : undefined}
             className={`inline-flex size-9 items-center justify-center rounded-full border text-sm font-bold transition ${
               active
@@ -47,23 +77,15 @@ export function Pagination({
                 : "border-line bg-white text-navy hover:border-ipl/30"
             }`}
           >
-            {page}
+            {slot}
           </Link>
         );
       })}
 
-      {currentPage < totalPages ? (
-        <Link
-          href={listingHref(basePath, currentPage + 1, query)}
-          className="inline-flex min-h-9 items-center rounded-full border border-line bg-white px-4 text-sm font-semibold text-navy transition hover:border-ipl/30"
-        >
-          Next →
-        </Link>
-      ) : (
-        <span className="inline-flex min-h-9 items-center rounded-full border border-line bg-white/60 px-4 text-sm font-semibold text-faint">
-          Next →
-        </span>
-      )}
+      <StepLink
+        direction="next"
+        href={currentPage < totalPages ? listingHref(basePath, currentPage + 1, query) : null}
+      />
     </nav>
   );
 }
